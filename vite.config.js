@@ -6,6 +6,7 @@ import vueDevTools from 'vite-plugin-vue-devtools'
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: '/test-my-elements-guide/', 
   plugins: [
     vue({
       template: {
@@ -21,6 +22,9 @@ export default defineConfig({
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url))
     },
+  },
+  build: {
+    chunkSizeWarningLimit: 5000, //檔案過大警告，預設500kb
   },
   optimizeDeps: {
     exclude: ['@vue/repl'],
